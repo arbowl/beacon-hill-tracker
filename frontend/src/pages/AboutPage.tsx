@@ -21,7 +21,7 @@ const AboutPage = () => {
           <p className="text-base-content/80 mb-4">
             I believe that citizens have the right to know how their representatives 
             are managing the legislative process and whether committees are meeting 
-            their obligations under state law.
+            their own transparency requirements.
           </p>
           <p className="text-base-content/80">
             There are thousands of bills, each bill has multiple compliance requirements,
