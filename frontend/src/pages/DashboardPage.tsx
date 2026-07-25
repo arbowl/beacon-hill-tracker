@@ -1275,8 +1275,8 @@ const DashboardPage: React.FC = () => {
                         <div className="font-mono font-bold">{bill.bill_id}</div>
                       </td>
                       <td>
-                        <div 
-                          className="cursor-pointer hover:text-primary transition-colors duration-200"
+                        <div
+                          className="group cursor-pointer hover:text-primary transition-colors duration-200"
                           title={bill.bill_title}
                           onClick={() => {
                             setSelectedBill(bill)
@@ -1286,8 +1286,8 @@ const DashboardPage: React.FC = () => {
                           <div className="line-clamp-2 text-sm leading-tight">
                             {bill.bill_title}
                           </div>
-                          <div className="text-xs text-base-content/50 mt-1">
-                            Click to view details
+                          <div className="text-xs font-semibold text-primary underline underline-offset-2 mt-1 flex items-center gap-0.5 group-hover:brightness-125 transition-all duration-150">
+                            View details <span className="inline-block group-hover:translate-x-0.5 transition-transform duration-150">→</span>
                           </div>
                         </div>
                       </td>
