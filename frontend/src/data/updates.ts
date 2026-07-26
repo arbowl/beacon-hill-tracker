@@ -407,7 +407,9 @@ These conversations have also surfaced a pattern: there appears to be a systemat
 As always, I want to reiterate is that the Tracker is not an authoritative source; if it marks a bill as non-compliant in a committee because it is missing a document, that doesn't mean the document doesn't exist; it means an exhaustive search of expected locations did not find it. However, I will underscore my [methodology](https://github.com/arbowl/beacon-hill-compliance-tracker/blob/main/METHODOLOGY.md). My documentation is extensive, my improvement process is robust, and my algorithms are tuned to this specific legislature's workflows. The alternative to the Tracker is not a more accurate number; it is no number at all. And as long as that's true, I will aim to provide the most accurate number technologically possible.
 
 ## Closing Thoughts
-The Tracker will continue working, though you can likely expect smaller day-to-day variations in the numbers. I maintain a full local backup of the session from each scan (votes, summaries, and bill histories), so the Tracker can continue to process data on the full set. Reports from users, legislators, reporters, and advocates will continue to be welcomed. Thank you for the continued engagement, collaboration, and interest.
+The Tracker will continue working, though you can likely expect smaller day-to-day variations in the numbers. I maintain a full local backup of the session from each scan (votes, summaries, and bill histories), so the Tracker can continue to process data on the full set.
+
+This project has improved substantially over time through feedback from legislators, staff, reporters, advocates, and members of the public. I hope that collaboration continues, and I remain committed to making the Tracker as accurate and transparent as possible.
 
 \- Drew`,
     type: 'update',
