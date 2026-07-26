@@ -409,7 +409,7 @@ As always, I want to reiterate is that the Tracker is not an authoritative sourc
 ## Closing Thoughts
 The Tracker will continue working, though, you can likely expect smaller day-to-day variations in the numbers. I maintain a full local backup of the session from each scan (votes, summaries, and bill histories), so the Tracker can continue to process data on the full set. Reports from users, legislators, reporters, and advocates will continue to be welcomed. Thank you for the continued engagement, collaboration, and interest.
 
-- Drew`,
+\- Drew`,
     type: 'update',
   }
 ]
