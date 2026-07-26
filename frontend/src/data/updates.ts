@@ -389,7 +389,7 @@ The goal of this report is to provide full transparency into how the Tracker ope
     id: 27,
     date: '2026-07-26',
     title: 'State of the Project as the Session Adjourns',
-    content: `The Massachusetts State Legislature is scheduled to adjourn this week. As such, there has been some renewed focus on the findings of the Tracker from a few different audiences now that there is a more complete picture of the data in aggregate.
+    content: `As the Massachusetts legislative session comes to a close this week, the Beacon Hill Compliance Tracker now has a nearly complete dataset for the session. That has prompted renewed interest from legislators, reporters, and advocates reviewing the aggregate findings. I wanted to take a moment to provide a brief update on what's happening, where I'll be focusing, and what to expect next.
 
 ## Ongoing Work
 Since the last update, where I disclosed the full civic and technical methodology of the Tracker, I've engaged with members of the Legislature and their staff to discuss the findings. In one instance, a committee chair flagged several edge cases where the Tracker failed to correctly categorize a bill; following my usual process, I:
