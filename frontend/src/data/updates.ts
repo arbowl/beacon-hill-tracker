@@ -384,6 +384,33 @@ The goal of this report is to provide full transparency into how the Tracker ope
 
 [Read the full methodology report here (Markdown)](https://github.com/arbowl/beacon-hill-compliance-tracker/blob/main/METHODOLOGY.md)`,
     type: 'announcement',
+  },
+  {
+    id: 27,
+    date: '2026-07-26',
+    title: 'State of the Project as the Session Adjourns',
+    content: `The Massachusetts State Legislature is scheduled to adjourn this week. As such, there has been some renewed focus on the findings of the Tracker from a few different audiences now that there is a more complete picture of the data in aggregate.
+
+## Ongoing Work
+Since the last update, where I disclosed the full civic and technical methodology of the Tracker, I've engaged with members of the Legislature and their staff to discuss the findings. In one instance, a committee chair flagged several edge cases where the Tracker failed to correctly categorize a bill; following my usual process, I:
+
+- Identified and corrected the source of the bug
+- Added a new self-test to the existing suite to ensure future versions always catch such cases
+- Documented the change and the expected directional compliance delta in the changelog on the [About](/about) page
+
+As always, my goal is a good-faith effort to achieve maximum accuracy, and reports such as this are highly appreciated. You can submit feedback [here](/contact).
+
+## An Observation
+These conversations have also surfaced a pattern: there appears to be a systematic lag between when the Legislature actually performs an action versus when it gets posted to the website, as well as technical limitations of where and what can be posted on a given page. This is interesting to me because it is a possible explanationfrom the other side of the process that could materially affect a committee's mental model of their compliance with the rules compared to the visible public record. It's still a gap, and still worth measuring, but it was an intersting angle I hadn't considered.
+
+## A Comment on Accuracy
+As always, I want to reiterate is that the Tracker is not an authoritative source; if it marks a bill as non-compliant in a committee because it is missing a document, that doesn't mean the document doesn't exist; it means an exhaustive search of expected locations did not find it. However, I will underscore my [methodology](https://github.com/arbowl/beacon-hill-compliance-tracker/blob/main/METHODOLOGY.md). My documentation is extensive, my improvement process is robust, and my algorithms are tuned to this specific legislature's workflows. The alternative to the Tracker is not a more accurate number; it is no number at all. And as long as that's true, I will aim to provide the most accurate number technologically possible.
+
+## Closing Thoughts
+The Tracker will continue working, though, you can likely expect smaller day-to-day variations in the numbers. I maintain a full local backup of the session from each scan (votes, summaries, and bill histories), so the Tracker can continue to process data on the full set. Reports from users, legislators, reporters, and advocates will continue to be welcomed. Thank you for the continued engagement, collaboration, and interest.
+
+- Drew`,
+    type: 'update',
   }
 ]
 
