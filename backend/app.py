@@ -222,17 +222,25 @@ def _save_stats_to_cache(stats, data_timestamp):
 def _get_cached_stats():
     """Get stats from cache (memory first, then database).
 
-    The in-memory cache is explicitly invalidated on every ingest via
-    _invalidate_stats_cache(), so there is no need to hit the DB to
-    re-validate it on every request.
+    Both layers are validated against the latest generated_at in
+    bill_compliance before being trusted. A cache whose data_timestamp
+    doesn't match the current max is stale and must be recalculated -
+    invalidating the in-memory dict on ingest isn't enough by itself,
+    since the DB-level cache row would otherwise be re-adopted as-is.
     """
     global _stats_cache
-    if _stats_cache['data'] is not None:
+    max_generated_at = _get_max_generated_at()
+
+    if _stats_cache['data'] is not None and (
+        max_generated_at is None or _stats_cache['data_timestamp'] == max_generated_at
+    ):
         return _stats_cache['data']
 
-    # Cold start (first request or restart): populate from DB cache.
+    # Memory cache missing or stale: check the DB cache.
     cached_stats = _get_cached_stats_from_db()
-    if cached_stats:
+    if cached_stats and (
+        max_generated_at is None or cached_stats.get('data_timestamp') == max_generated_at
+    ):
         _stats_cache = {
             'data': cached_stats,
             'data_timestamp': cached_stats.get('data_timestamp'),
@@ -243,15 +251,19 @@ def _get_cached_stats():
     return None
 
 def _invalidate_stats_cache():
-    """Invalidate both in-memory and database cache"""
+    """Clear the in-memory stats cache.
+
+    The DB-level cache row is left in place - it doesn't need to be
+    deleted because _get_cached_stats() compares its data_timestamp
+    against _get_max_generated_at() on every lookup and treats a
+    mismatch as stale, forcing a recalculation.
+    """
     global _stats_cache
     _stats_cache = {
         'data': None,
         'data_timestamp': None,
         'cache_timestamp': None
     }
-    # Note: We don't delete from database cache, just mark as stale
-    # The next request will recalculate and update it
 
 def _warm_stats_cache():
     """Warm the cache on application startup (optional - runs in background)"""
