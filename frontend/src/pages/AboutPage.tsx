@@ -21,7 +21,7 @@ const AboutPage = () => {
           <p className="text-base-content/80 mb-4">
             I believe that citizens have the right to know how their representatives 
             are managing the legislative process and whether committees are meeting 
-            their obligations under state law.
+            their own transparency requirements.
           </p>
           <p className="text-base-content/80">
             There are thousands of bills, each bill has multiple compliance requirements,
@@ -30,7 +30,7 @@ const AboutPage = () => {
             because it takes an immense amount of time to search for all the information, and
             in that time, deadlines are shifting and new information is being posted. This tool
             employs a variety of automation tools to efficiently compile an ongoing analysis of the overall
-            rate of compliance in the Massachusetts legislature.
+            rate of compliance in the Massachusetts Legislature.
           </p>
         </div>
       </div>
