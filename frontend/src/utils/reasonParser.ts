@@ -32,6 +32,13 @@ export const VIOLATION_TYPES: ViolationType[] = [
     color: '#ef4444'
   },
   {
+    id: 'reported_out_late',
+    label: 'Reported Out Late',
+    description: 'Bill was reported out after the compliance deadline',
+    severity: 'high',
+    color: '#9333ea'
+  },
+  {
     id: 'no_votes_posted',
     label: 'No Votes Posted',
     description: 'Committee voting records are missing',
@@ -78,7 +85,9 @@ export function parseReason(reason: string): ParsedReason {
   const violations: ViolationType[] = []
 
   // Check for specific violations
-  if (reasonLower.includes('not reported out') || reasonLower.includes('reported out late')) {
+  if (reasonLower.includes('reported out late')) {
+    violations.push(VIOLATION_TYPES.find(v => v.id === 'reported_out_late')!)
+  } else if (reasonLower.includes('not reported out')) {
     violations.push(VIOLATION_TYPES.find(v => v.id === 'not_reported_out')!)
   }
 
@@ -96,7 +105,7 @@ export function parseReason(reason: string): ParsedReason {
   }
 
   // Check for deadline issues
-  if (reasonLower.includes('deadline') && !reasonLower.includes('before deadline')) {
+  if (reasonLower.includes('deadline') && !reasonLower.includes('before deadline') && !reasonLower.includes('reported out late')) {
     violations.push(VIOLATION_TYPES.find(v => v.id === 'deadline_passed')!)
   }
 

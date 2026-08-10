@@ -897,42 +897,47 @@ def create_app():
                 # Parse violation types from reasons (matching frontend logic)
                 violation_counts = {
                     'not_reported_out': {'count': 0, 'bills': []},
+                    'reported_out_late': {'count': 0, 'bills': []},
                     'no_votes_posted': {'count': 0, 'bills': []},
                     'no_summaries_posted': {'count': 0, 'bills': []},
                     'notice_violation': {'count': 0, 'bills': []},
                     'deadline_passed': {'count': 0, 'bills': []}
                 }
-                
+
                 for row in results:
                     bill_id = row[0]
                     reason = (row[1] or '').lower()
-                    
-                    if 'not reported out' in reason:
+
+                    if 'reported out late' in reason:
+                        violation_counts['reported_out_late']['count'] += 1
+                        violation_counts['reported_out_late']['bills'].append(bill_id)
+                    elif 'not reported out' in reason:
                         violation_counts['not_reported_out']['count'] += 1
                         violation_counts['not_reported_out']['bills'].append(bill_id)
-                    
+
                     if 'no votes posted' in reason:
                         violation_counts['no_votes_posted']['count'] += 1
                         violation_counts['no_votes_posted']['bills'].append(bill_id)
-                    
+
                     if 'no summaries posted' in reason:
                         violation_counts['no_summaries_posted']['count'] += 1
                         violation_counts['no_summaries_posted']['bills'].append(bill_id)
-                    
+
                     if 'insufficient hearing notice' in reason:
                         violation_counts['notice_violation']['count'] += 1
                         violation_counts['notice_violation']['bills'].append(bill_id)
-                    
-                    if 'deadline' in reason and 'before deadline' not in reason:
+
+                    if 'deadline' in reason and 'before deadline' not in reason and 'reported out late' not in reason:
                         violation_counts['deadline_passed']['count'] += 1
                         violation_counts['deadline_passed']['bills'].append(bill_id)
-                
+
                 # Convert to frontend format
                 total_violations = sum(v['count'] for v in violation_counts.values())
-                
+
                 violation_analysis = []
                 violation_labels = {
                     'not_reported_out': {'label': 'Not Reported Out', 'description': 'Bills not reported out of committee', 'color': '#dc2626'},
+                    'reported_out_late': {'label': 'Reported Out Late', 'description': 'Bills reported out after the compliance deadline', 'color': '#9333ea'},
                     'no_votes_posted': {'label': 'No Votes Posted', 'description': 'Voting records not posted', 'color': '#ea580c'},
                     'no_summaries_posted': {'label': 'No Summaries Posted', 'description': 'Meeting summaries not posted', 'color': '#d97706'},
                     'notice_violation': {'label': 'Notice Violation', 'description': 'Insufficient advance notice', 'color': '#ca8a04'},
