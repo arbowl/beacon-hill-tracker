@@ -413,6 +413,17 @@ This project has improved substantially over time through feedback from legislat
 
 \- Drew`,
     type: 'update',
+  },
+  {
+    id: 28,
+    date: '2026-08-30',
+    title: 'Compliance with the Joint Rules: A First Measurement',
+    content: `When the Joint Rules were first adopted in 2025, the office of Senator Spilka posted a [fact sheet](https://karenspilka.com/updates/factsheet-jointrules) on her website stating "At the end of the two-year session, the Joint Committee on Rules will conduct a comprehensive review of the joint rules. As part of the review, it will conduct a public hearing and solicit testimony from the public and other interested parties."
+
+Now that formal sessions have ended, I wrote a [retrospective](/documents/compliance_with_the_joint_rules.pdf) detailing my experience so far -- what I learned, what I found, and what I think the takeaways are.
+
+Read the report [here](/documents/compliance_with_the_joint_rules.pdf).`,
+    type: `insight`,
   }
 ]
 
